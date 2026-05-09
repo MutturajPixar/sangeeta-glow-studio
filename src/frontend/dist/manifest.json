@@ -1,0 +1,26 @@
+{
+  "name": "Sangeeta Glow Studio",
+  "short_name": "Glow Studio",
+  "description": "Professional beauty booking platform. Enhancing Beauty. Empowering You.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F9F0E8",
+  "theme_color": "#D4A574",
+  "orientation": "portrait-primary",
+  "scope": "/",
+  "categories": ["beauty", "lifestyle", "health"],
+  "icons": [
+    {
+      "src": "/assets/generated/studio-logo.dim_200x200.png",
+      "sizes": "200x200",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/generated/studio-logo.dim_200x200.png",
+      "sizes": "200x200",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

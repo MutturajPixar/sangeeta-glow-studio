@@ -1,0 +1,25 @@
+{
+  "overview": "Sangeeta Glow Studio is a professional beautician booking platform founded by Sangeeta Kareli. Clients can browse expert beauticians, book appointments, pay securely, and manage their bookings — all from a beautifully branded, mobile-installable app.",
+  "features": [
+    "Lead capture contact form",
+    "Appointment booking with beautician selection",
+    "Stripe payments for services",
+    "Client dashboard to manage and reschedule bookings",
+    "Admin panel to manage leads, appointments, and beautician profiles",
+    "Beautician showcase with specializations and experience",
+    "Mobile-installable PWA for Android and iOS",
+    "Service catalog with pricing"
+  ],
+  "category": "beauty",
+  "tags": [
+    "beauty",
+    "booking",
+    "appointments",
+    "payments",
+    "pwa",
+    "beautician",
+    "salon",
+    "lead-capture"
+  ],
+  "last_updated": "2026-05-09T15:54:52.118Z"
+}

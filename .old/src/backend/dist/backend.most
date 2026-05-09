@@ -1,0 +1,105 @@
+// Version: 1.0.0
+type AppointmentStatus__949193971 =
+  {#cancelled; #completed; #confirmed; #pending};
+type Appointment__77617247 =
+  {
+    beauticianId : Nat;
+    clientEmail : Text;
+    clientName : Text;
+    clientPhone : Text;
+    createdAt : Timestamp__301639476;
+    date : Text;
+    id : ID__124105379;
+    paymentIntentId : ?Text;
+    paymentStatus : PaymentStatus__961599235;
+    serviceId : Nat;
+    status : AppointmentStatus__949193971;
+    timeSlot : Text
+  };
+type Beautician__1060595605 =
+  {
+    bio : Text;
+    id : Nat;
+    isActive : Bool;
+    name : Text;
+    specializations : [Text];
+    yearsExperience : Nat
+  };
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type ID__124105379 = Nat;
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type LeadStatus__653971529 = {#contacted; #new_};
+type Lead__531162083 =
+  {
+    createdAt : Timestamp__301639476;
+    email : Text;
+    id : ID__124105379;
+    message : Text;
+    name : Text;
+    phone : Text;
+    serviceInterest : Text;
+    status : LeadStatus__653971529
+  };
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type Map__158565046<K, V> = Map__297112838<K, V>;
+type Map__297112838<K, V> =
+  {var root : Node__46230540<K, V>; var size : Nat__490723111};
+type Map__605269027<K, V> = Map__158565046<K, V>;
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type PaymentStatus__961599235 = {#paid; #refunded; #unpaid};
+type ServiceCategory__640576661 = {#hair; #makeup; #nails; #skin};
+type Service__980514341 =
+  {
+    basePrice : Nat;
+    category : ServiceCategory__640576661;
+    depositPercent : Nat;
+    description : Text;
+    durationMinutes : Nat;
+    id : Nat;
+    isActive : Bool;
+    name : Text
+  };
+type StripeConfiguration__87721349 =
+  {allowedCountries : [Text]; secretKey : Text};
+type Timestamp__301639476 = Int;
+type UserRole__1073662873 = {#admin; #guest; #user};
+actor {
+  stable accessControlState :
+    {
+      var adminAssigned : Bool;
+      userRoles : Map__605269027<Principal, UserRole__1073662873>
+    };
+  stable appointments :
+    {
+      var root : Node__46230540<ID__124105379, Appointment__77617247>;
+      var size : Nat__490723111
+    };
+  stable beauticians :
+    {
+      var root : Node__46230540<Nat, Beautician__1060595605>;
+      var size : Nat__490723111
+    };
+  stable counters :
+    {
+      var nextAppointmentId : ID__124105379;
+      var nextBeauticianId : Nat;
+      var nextLeadId : ID__124105379;
+      var nextServiceId : Nat
+    };
+  stable leads :
+    {
+      var root : Node__46230540<ID__124105379, Lead__531162083>;
+      var size : Nat__490723111
+    };
+  stable services :
+    {
+      var root : Node__46230540<Nat, Service__980514341>;
+      var size : Nat__490723111
+    };
+  stable stripeConfig : {var config : ?StripeConfiguration__87721349}
+};

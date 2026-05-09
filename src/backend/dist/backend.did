@@ -1,0 +1,173 @@
+type http_request_result = 
+ record {
+   body: blob;
+   headers: vec http_header;
+   status: nat;
+ };
+type http_header = 
+ record {
+   name: text;
+   value: text;
+ };
+type UserRole = 
+ variant {
+   admin;
+   guest;
+   user;
+ };
+type TransformationOutput = 
+ record {
+   body: blob;
+   headers: vec http_header;
+   status: nat;
+ };
+type TransformationInput = 
+ record {
+   context: blob;
+   response: http_request_result;
+ };
+type Timestamp = int;
+type StripeSessionStatus = 
+ variant {
+   completed: record {
+                response: text;
+                userPrincipal: opt text;
+              };
+   failed: record {error: text;};
+ };
+type StripeConfiguration = 
+ record {
+   allowedCountries: vec text;
+   secretKey: text;
+ };
+type ShoppingItem = 
+ record {
+   currency: text;
+   priceInCents: nat;
+   productDescription: text;
+   productName: text;
+   quantity: nat;
+ };
+type ServiceCategory = 
+ variant {
+   hair;
+   makeup;
+   nails;
+   skin;
+ };
+type Service = 
+ record {
+   basePrice: nat;
+   category: ServiceCategory;
+   depositPercent: nat;
+   description: text;
+   durationMinutes: nat;
+   id: nat;
+   isActive: bool;
+   name: text;
+ };
+type PaymentStatus = 
+ variant {
+   paid;
+   refunded;
+   unpaid;
+ };
+type LeadStatus = 
+ variant {
+   contacted;
+   new;
+ };
+type Lead = 
+ record {
+   createdAt: Timestamp;
+   email: text;
+   id: ID;
+   message: text;
+   name: text;
+   phone: text;
+   serviceInterest: text;
+   status: LeadStatus;
+ };
+type ID = nat;
+type BookingRequest = 
+ record {
+   beauticianId: nat;
+   clientEmail: text;
+   clientName: text;
+   clientPhone: text;
+   date: text;
+   serviceId: nat;
+   timeSlot: text;
+ };
+type Beautician = 
+ record {
+   bio: text;
+   id: nat;
+   isActive: bool;
+   name: text;
+   specializations: vec text;
+   yearsExperience: nat;
+ };
+type AppointmentStatus = 
+ variant {
+   cancelled;
+   completed;
+   confirmed;
+   pending;
+ };
+type Appointment = 
+ record {
+   beauticianId: nat;
+   clientEmail: text;
+   clientName: text;
+   clientPhone: text;
+   createdAt: Timestamp;
+   date: text;
+   id: ID;
+   paymentIntentId: opt text;
+   paymentStatus: PaymentStatus;
+   serviceId: nat;
+   status: AppointmentStatus;
+   timeSlot: text;
+ };
+service : {
+  _initializeAccessControl: () -> ();
+  addBeautician: (name: text, specializations: vec text, yearsExperience:
+   nat, bio: text) -> (Beautician);
+  addService: (name: text, description: text, category: ServiceCategory,
+   durationMinutes: nat, basePrice: nat, depositPercent: nat) -> (Service);
+  adminCancelAppointment: (id: ID) -> (bool);
+  assignCallerUserRole: (user: principal, role: UserRole) -> ();
+  bookAppointment: (req: BookingRequest) -> (Appointment);
+  cancelAppointment: (id: ID) -> (bool);
+  completeAppointment: (id: ID) -> (bool);
+  confirmAppointment: (id: ID) -> (bool);
+  confirmAppointmentPayment: (appointmentId: ID, sessionId: text) -> (bool);
+  createAppointmentPayment: (appointmentId: ID, successUrl: text, cancelUrl:
+   text) -> (text);
+  createCheckoutSession: (items: vec ShoppingItem, successUrl: text,
+   cancelUrl: text) -> (text);
+  deactivateBeautician: (id: nat) -> (bool);
+  deactivateService: (id: nat) -> (bool);
+  deleteLead: (id: ID) -> (bool);
+  getAllAppointments: () -> (vec Appointment) query;
+  getAllBeauticians: () -> (vec Beautician) query;
+  getAllServices: () -> (vec Service) query;
+  getAppointmentsByEmail: (email: text) -> (vec Appointment) query;
+  getAvailableTimeSlots: (beauticianId: nat, date: text) -> (vec text) query;
+  getCallerUserRole: () -> (UserRole) query;
+  getLeads: () -> (vec Lead) query;
+  getStripeSessionStatus: (sessionId: text) -> (StripeSessionStatus);
+  isCallerAdmin: () -> (bool) query;
+  isStripeConfigured: () -> (bool) query;
+  listActiveBeauticians: () -> (vec Beautician) query;
+  listActiveServices: () -> (vec Service) query;
+  markLeadContacted: (id: ID) -> (bool);
+  rescheduleAppointment: (id: ID, newDate: text, newTimeSlot: text) -> (bool);
+  setStripeConfiguration: (config: StripeConfiguration) -> ();
+  submitLead: (name: text, email: text, phone: text, serviceInterest: 
+   text, message: text) -> (Lead);
+  transform: (input: TransformationInput) -> (TransformationOutput) query;
+  updateBeautician: (beautician: Beautician) -> (bool);
+  updateService: ("service": Service) -> (bool);
+}
